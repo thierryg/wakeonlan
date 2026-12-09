@@ -1,0 +1,28 @@
+# /etc/systemd/system/wol-gateway.service
+# Hardened systemd unit for the authenticated WoL gateway (examples/python/wol_gateway.py).
+[Unit]
+Description=Authenticated Wake-on-LAN gateway
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Token from an environment file readable only by root (chmod 600):
+EnvironmentFile=/etc/wol-gateway/token.env
+ExecStart=/usr/bin/python3 /opt/wol-gateway/wol_gateway.py \
+  --inventory /etc/wol-gateway/devices.json \
+  --audit-log /var/log/wol-gateway/audit.log \
+  -b 10.0.10.5 -p 8080
+# --- hardening ---
+DynamicUser=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+RestrictAddressFamilies=AF_INET AF_INET6
+CapabilityBoundingSet=
+ReadWritePaths=/var/log/wol-gateway
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,20 @@
+# Suricata/Snort rules for Wake-on-LAN Magic Packets.
+# The content match is the 6x 0xFF sync stream at the start of the UDP payload.
+# Tune $WOL_SENDERS to your approved gateways; alert on everyone else.
+
+# Any Magic Packet on UDP 7/9 (informational baseline).
+alert udp any any -> any [7,9] (msg:"WoL Magic Packet observed"; \
+    content:"|ff ff ff ff ff ff|"; depth:6; \
+    classtype:policy-violation; sid:4200001; rev:1;)
+
+# Magic Packet from a source NOT in the approved-sender list (actionable).
+alert udp !$WOL_SENDERS any -> $HOME_NET [7,9] (msg:"WoL from unapproved sender"; \
+    content:"|ff ff ff ff ff ff|"; depth:6; \
+    threshold:type limit, track by_src, count 1, seconds 60; \
+    classtype:policy-violation; sid:4200002; rev:1;)
+
+# Repeated wakes: possible abuse / energy drain.
+alert udp any any -> $HOME_NET [7,9] (msg:"Repeated WoL Magic Packets (possible abuse)"; \
+    content:"|ff ff ff ff ff ff|"; depth:6; \
+    detection_filter:track by_dst, count 10, seconds 60; \
+    classtype:policy-violation; sid:4200003; rev:1;)

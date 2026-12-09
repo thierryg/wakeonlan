@@ -1,0 +1,10 @@
+// Figure 20.1: detecting WoL activity.
+digraph d { rankdir=LR; graph [fontname="DejaVu Sans", fontsize=11, bgcolor="transparent"]; node [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5", penwidth=1.1, margin="0.14,0.06"]; edge [fontname="DejaVu Sans", fontsize=9, color="#4a6fa5", arrowsize=0.7];
+  wire[label="UDP/9 (or 7)\nbroadcast on the wire",fillcolor="#fff4e0",color="#b5852b"];
+  tap[label="SPAN port /\ngateway host"];
+  sub[label="tcpdump / Zeek / Suricata\n(match FF*6 + MAC*16)",fillcolor="#e6f4e6",color="#4a8a4a"];
+  rules[label="rules: sender not in allowlist ·\noutside maintenance window ·\nrepeated wakes"];
+  siem[label="nftables log -> journald ->\nSIEM / Prometheus / Grafana"];
+  wire->tap->sub->rules->siem;
+  note[label="Limit: the NIC may wake the host\nbefore any OS logging exists",shape=note,fillcolor="#ffffff",color="#a54a4a"];
+  rules->note[style=dashed,dir=none]; }

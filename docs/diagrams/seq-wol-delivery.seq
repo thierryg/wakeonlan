@@ -1,0 +1,18 @@
+title: Figure 2.3: Wake-on-LAN end-to-end delivery and wake sequence
+participant app "Sender\napplication" app
+participant os "Sender OS\n(UDP socket)" host
+participant sw "Switch /\nbroadcast domain" ctrl
+participant nic "Target NIC PHY\n(5VSB powered)" peer
+participant pch "Chipset / PCH\n(standby domain)" kernel
+participant psu "ATX PSU" ctrl
+participant host "Target host\n(CPU + OS)" host
+app -> os : build 102-byte magic packet (6x 0xFF + MAC x16)
+os -> sw : UDP bcast to 255.255.255.255:9 (Eth dst ff:ff:ff:ff:ff:ff)
+sw -> nic : flood to every port in the broadcast domain / VLAN
+note nic : NIC scans the frame payload for 0xFF x6 then its own MAC x16
+nic -> nic : pattern matches -> WoL filter fires
+nic -> pch : assert PME# (Power Management Event)
+pch -> psu : drive PS_ON# active
+psu -> host : main rails up (12V / 5V / 3.3V)
+host -> host : POST / firmware -> boot the OS
+note host : No ACK ever returns to the sender; confirm out-of-band (ping / SSH / service)

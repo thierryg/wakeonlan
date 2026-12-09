@@ -1,0 +1,8 @@
+// Figure 14.1: Raspberry Pi WoL gateway architecture.
+digraph g { rankdir=TB; graph [fontname="DejaVu Sans", fontsize=11, bgcolor="transparent"]; node [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5", penwidth=1.1, margin="0.14,0.06"]; edge [fontname="DejaVu Sans", fontsize=9, color="#4a6fa5", arrowsize=0.7];
+  client[label="operator / automation\n(curl, Home Assistant, CI)",fillcolor="#e6f4e6",color="#4a8a4a"];
+  subgraph cluster_pi { label="Raspberry Pi gateway (on the target VLAN)"; style="rounded,dashed"; color="#4a6fa5";
+    api[label="REST API (Flask/FastAPI)\nauth token + allowlist + audit log",fillcolor="#fff4e0",color="#b5852b"];
+    inv[label="device inventory\n(MAC database)"]; svc[label="systemd service\nsender (UDP bcast)"]; }
+  t[label="target hosts\n(asleep)",fillcolor="#fff4e0",color="#b5852b"];
+  client->api[label="HTTPS + token"]; api->inv; api->svc; svc->t[label="magic packet\n(subnet bcast)"]; }

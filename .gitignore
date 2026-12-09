@@ -1,0 +1,18 @@
+docs/build/
+output/*.pdf
+*.tmp.*
+__pycache__/
+*.pyc
+.pytest_cache/
+# C / C++ build outputs (keep sources + Makefiles)
+examples/c/wol
+examples/c/test_magicpacket
+examples/cpp/wol
+examples/asm/wol
+# Rust / Go / Node build outputs
+examples/rust/target/
+examples/go/bin/
+examples/nodejs/node_modules/
+examples/go/wol
+examples/go/wol-listen
+examples/python/devices.json

@@ -1,0 +1,11 @@
+// Figure 1.1: remote wake-up / power-management milestones.
+digraph tl { rankdir=TB; graph [fontname="DejaVu Sans", fontsize=11, bgcolor="transparent"]; node [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5", penwidth=1.1, margin="0.14,0.06"]; edge [fontname="DejaVu Sans", fontsize=9, color="#8a96a8", arrowsize=0.6];
+  n1[label="1995-96  Wake-on-LAN\n(Intel/IBM, 3-pin WOL header)"];
+  n2[label="1997  AMD Magic Packet\n(6x 0xFF + MAC x16)",fillcolor="#e6f4e6",color="#4a8a4a"];
+  n3[label="1997-99  PCI Power Mgmt\nPME#, auxiliary power"];
+  n4[label="1999  ACPI\nS-states, GPE, wake methods"];
+  n5[label="1998-2004  IPMI / BMC\nout-of-band power control",fillcolor="#f1eafa",color="#7a5aa5"];
+  n6[label="2000s  Wake-on-Wireless-LAN\n(WoWLAN)"];
+  n7[label="2015+  Redfish\nREST power control over HTTPS",fillcolor="#f1eafa",color="#7a5aa5"];
+  n8[label="2016+  Modern Standby (S0ix)\nreshapes network wake",fillcolor="#fff4e0",color="#b5852b"];
+  n1->n2->n3->n4->n5->n6->n7->n8; }

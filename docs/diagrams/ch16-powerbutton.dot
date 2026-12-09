@@ -1,0 +1,9 @@
+// Figure 16.1: isolated motherboard power-button controller (ESP32 or Pi GPIO).
+digraph pb { rankdir=LR; graph [fontname="DejaVu Sans", fontsize=11, bgcolor="transparent"]; node [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5", penwidth=1.1, margin="0.14,0.06"]; edge [fontname="DejaVu Sans", fontsize=9, color="#4a6fa5", arrowsize=0.7];
+  mcu[label="ESP32 / Pi GPIO\n(3.3V logic)",fillcolor="#e6f4e6",color="#4a8a4a"];
+  res[label="resistor\n(limit LED current)"];
+  opto[label="optocoupler\n(galvanic isolation)",fillcolor="#fff4e0",color="#b5852b"];
+  pwr[label="motherboard\nPWR_SW header\n(front-panel)",fillcolor="#f1eafa",color="#7a5aa5"];
+  mcu->res[label="GPIO high\n~200-500 ms pulse"]; res->opto; opto->pwr[label="momentary\ncontact closure"];
+  note[label="Never wire GPIO directly to the board.\nPulse = press; hold 4s+ = forced off (avoid).",shape=note,fillcolor="#ffffff",color="#a54a4a"];
+  opto->note[style=dashed,dir=none]; }

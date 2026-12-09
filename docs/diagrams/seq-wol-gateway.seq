@@ -1,0 +1,13 @@
+title: Figure 8.2: Authenticated Wake-on-LAN gateway (defense in depth)
+participant u "Operator /\nautomation" app
+participant gw "WoL gateway API\n(mTLS, allowlist)" host
+participant log "Audit log" kernel
+participant nic "Target NIC\n(on target VLAN)" peer
+u -> gw : POST /wake {host} with client cert + token
+gw -> gw : authenticate, authorize, check allowlist + rate limit
+gw -> log : record who / what / when
+gw -> nic : magic packet (subnet broadcast, target VLAN only)
+gw --> u : 202 Accepted (queued)
+gw -> nic : poll with ping / service check
+gw --> u : status: awake or timeout
+note gw : The gateway is the only sender and never forwards raw broadcast across VLANs

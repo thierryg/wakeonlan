@@ -1,0 +1,14 @@
+[package]
+name = "wol"
+version = "0.1.0"
+edition = "2021"
+description = "Wake-on-LAN Magic Packet sender"
+license = "MIT"
+publish = false
+
+[dependencies]
+clap = { version = "=4.4.18", features = ["derive"] }
+
+[[bin]]
+name = "wol"
+path = "src/bin/wol.rs"

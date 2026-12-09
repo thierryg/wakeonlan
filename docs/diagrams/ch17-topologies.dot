@@ -1,0 +1,11 @@
+// Figure 17.1: WoL network delivery architectures.
+digraph t { rankdir=TB; graph [fontname="DejaVu Sans", fontsize=11, bgcolor="transparent"]; node [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5", penwidth=1.1, margin="0.14,0.06"]; edge [fontname="DejaVu Sans", fontsize=9, color="#4a6fa5", arrowsize=0.7]; compound=true;
+  subgraph cluster_flat { label="A. Flat LAN (broadcast works directly)"; style="rounded,dashed"; color="#4a8a4a";
+    s1[label="sender"]; sw1[label="switch"]; t1[label="target NIC\n(asleep)",fillcolor="#fff4e0",color="#b5852b"];
+    s1->sw1[label="bcast"]; sw1->t1; }
+  subgraph cluster_relay { label="B. Routed / VLAN: a relay per segment"; style="rounded,dashed"; color="#4a6fa5";
+    s2[label="sender\n(other VLAN)"]; gw[label="WoL relay / gateway\n(on target VLAN)",fillcolor="#e6f4e6",color="#4a8a4a"]; t2[label="target NIC",fillcolor="#fff4e0",color="#b5852b"];
+    s2->gw[label="unicast API"]; gw->t2[label="subnet bcast"]; }
+  subgraph cluster_bmc { label="C. Out-of-band (no WoL needed)"; style="rounded,dashed"; color="#7a5aa5";
+    s3[label="admin"]; bmc[label="BMC / IPMI / Redfish\n(always-on, authenticated)",fillcolor="#f1eafa",color="#7a5aa5"]; t3[label="host power",fillcolor="#fff4e0",color="#b5852b"];
+    s3->bmc[label="TLS + auth"]; bmc->t3[label="power on"]; } }

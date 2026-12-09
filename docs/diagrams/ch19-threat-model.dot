@@ -1,0 +1,13 @@
+// Figure 19.1: WoL threat surface (STRIDE-oriented).
+digraph tm { rankdir=LR; graph [fontname="DejaVu Sans", fontsize=11, bgcolor="transparent"]; node [fontname="DejaVu Sans", fontsize=10, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#4a6fa5", penwidth=1.1, margin="0.14,0.06"]; edge [fontname="DejaVu Sans", fontsize=9, color="#4a6fa5", arrowsize=0.7];
+  subgraph cluster_a { label="Attack surface"; style="rounded,dashed"; color="#a54a4a";
+    spoof[label="Spoofed magic packet\n(no auth) -> unwanted wake",fillcolor="#fbe9e7",color="#a4423a"];
+    relay[label="Abused WoL relay /\nopen UDP 9",fillcolor="#fbe9e7",color="#a4423a"];
+    api[label="Weak gateway API /\ndefault creds",fillcolor="#fbe9e7",color="#a4423a"];
+    mqtt[label="Insecure MQTT /\nOTA on IoT controller",fillcolor="#fbe9e7",color="#a4423a"];
+    phys[label="Physical access to\npower-button controller",fillcolor="#fbe9e7",color="#a4423a"]; }
+  subgraph cluster_m { label="Mitigations"; style="rounded,dashed"; color="#4a8a4a";
+    vlan[label="Management VLAN +\nACLs, no bcast forwarding",fillcolor="#e6f4e6",color="#4a8a4a"];
+    auth[label="Authenticated gateway\n(mTLS), allowlist, rate limit",fillcolor="#e6f4e6",color="#4a8a4a"];
+    det[label="Detection:\nunexpected packets,\noff-window wakes",fillcolor="#e6f4e6",color="#4a8a4a"]; }
+  spoof->vlan; relay->vlan; api->auth; mqtt->auth; phys->auth; spoof->det; relay->det; }
